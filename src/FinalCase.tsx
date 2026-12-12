@@ -112,7 +112,7 @@ export function FinalCase({ progress, update, onBack, onSigned }: {
     <div class="game-breadcrumb"><button onClick={onBack}>Архив дел</button><span>/</span><span>Итоговое задание</span>
       <span class="data-badge">Учебные данные</span></div>
     <div class="game-heading final-heading">
-      <div><div class="eyebrow brass">Финальная проверка</div><h1>Дело № 001</h1></div>
+      <div><div class="eyebrow brass">Итоговое задание</div><h1>Дело № 001</h1></div>
       <p>Выберите общую базу, проверьте четыре строки ведомости и подпишите акт.</p>
     </div>
     <form onSubmit={sign} noValidate>

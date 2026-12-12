@@ -127,7 +127,7 @@ export function LevelOne({ progress, update, onBack }: Props) {
       <SourceTable/>
     </Document></Folder>
     {complete ? <div class="inspection-panel real-task">
-      <Stamp>Модуль пройден</Stamp><h2>Модуль пройден</h2><Button type="button" onClick={onBack}>Вернуться в архив</Button>
+      <Stamp>Модуль пройден</Stamp><h2>Модуль 1 пройден</h2><Button type="button" onClick={onBack}>Вернуться в архив</Button>
     </div> : <div class="inspection-panel"><HistoryRound key={progress.study.history.turn} progress={progress} update={update}/></div>}
   </section>;
 }
