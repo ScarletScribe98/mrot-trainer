@@ -187,7 +187,7 @@ test('Машина времени: вторая ошибка отмечает с
 test('Служебные метки вне DOM, учебное соглашение и неразрывная строка XP', async ({ page }) => {
   await page.setViewportSize({ width: 960, height: 768 });
   await prepare(page, p => { p.xp = 1660; p.completed = [3, 4]; });
-  for (const [route, label] of [['history', 'Методичка v5'], ['map', 'Методичка v5'],
+  for (const [route, label] of [['history', 'Методические указания'], ['map', 'Методические указания'],
     ['game', 'Учебные данные'], ['audit', 'Учебные данные'], ['final', 'Учебные данные']]) {
     await page.goto('/#' + route);
     await expect(page.locator('.data-badge')).toHaveText(label);

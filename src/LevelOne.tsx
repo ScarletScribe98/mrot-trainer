@@ -29,7 +29,7 @@ function SourceTable() {
         <tbody>{milestones.map(item => <tr key={item.year}><th scope="row">{yearName(item)}{item.denominated && <small>в новых рублях</small>}</th>
           <td>{item.mrot}</td><td>{item.pm}</td><td>{item.ratio}</td></tr>)}</tbody></table>
       {milestones.map(item => <RatioNote key={item.year} item={item}/>)}
-      <p class="real-source">Методичка v5, п. 2.4, табл. 7</p>
+      <p class="real-source">Методические указания, п. 2.4, табл. 7</p>
     </details>
     <details class="real-details history-dates"><summary>Даты и значения из текста</summary>
       {groups.map(([label, list]) => <section key={label}><h3>{label}</h3><ul>{list.map((item, i) =>
@@ -94,7 +94,7 @@ function HistoryRound({ progress, update }: Omit<Props, 'onBack'>) {
           </div>}
         </li>;
       })}</ol>
-      {state.accepted ? <p class="real-source">Методичка v5, п. 2.4, табл. 7</p>
+      {state.accepted ? <p class="real-source">Методические указания, п. 2.4, табл. 7</p>
         : <Button type="button" onClick={() => answer(chronological(order))}>Проверить порядок</Button>}
     </>}
     {!state.accepted && state.attempts > 0 && <div role="status"><Hint detailed={state.attempts >= 2}>
@@ -118,11 +118,11 @@ export function LevelOne({ progress, update, onBack }: Props) {
   const complete = progress.study.history.turn > historyPairs.length;
   return <section class="game-screen real-screen history-screen">
     <div class="game-breadcrumb"><button type="button" onClick={onBack}>Архив дел</button><span>/</span>
-      <span>Модуль 1</span><span class="data-badge">Методичка v5</span></div>
+      <span>Модуль 1</span><span class="data-badge">Методические указания</span></div>
     <div class="section-heading game-heading"><div><h1>История МРОТ и прожиточного минимума</h1></div></div>
     <Folder><Document class="history-paper">
       <h2>Вехи МРОТ и прожиточного минимума</h2>
-      <p class="real-source">Методичка v5, часть 2, п. 2.1–2.4</p>
+      <p class="real-source">Методические указания, часть 2, п. 2.1–2.4</p>
       <p class="real-source history-caption">{historyRatioCaption}</p>
       <SourceTable/>
     </Document></Folder>

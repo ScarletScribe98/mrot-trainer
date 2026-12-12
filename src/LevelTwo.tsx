@@ -30,12 +30,12 @@ function RegionalFacts({ item }: { item: RegionCase }) {
   return <Folder><Document class="region-paper">
     <div class="document-top"><span>Форма 02 / Дело работника</span><span>Октябрь 2026</span></div>
     <h2>{item.region}</h2>
-    <p class="real-source">Условие из методички v5 · {item.source}</p>
+    <p class="real-source">Условие из методических указаний · {item.source}</p>
     <div class="region-condition">{item.condition.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
     <dl class="region-facts">
       <div><dt>Федеральный МРОТ</dt><dd><Money cents={federal.cents}/></dd></div>
       <div><dt>Региональная МЗ</dt><dd>{item.agreement.regional === null ? (item.agreement.reason === 'no-regional'
-        ? 'Отдельного размера нет' : 'Размер в методичке не приведён') : <Money cents={item.agreement.regional}/>}</dd></div>
+        ? 'Отдельного размера нет' : 'Размер в методических указаниях не приведён') : <Money cents={item.agreement.regional}/>}</dd></div>
       <div><dt>Доля ставки q</dt><dd>{displayDecimal(item.wages.q)}</dd></div>
     </dl>
     <details class="real-details"><summary>Состав выплат и W</summary>
@@ -47,7 +47,7 @@ function RegionalFacts({ item }: { item: RegionCase }) {
         <div><dt>МРОТ / средняя зарплата</dt><dd>{context.load}</dd></div>
         <div><dt>Федеральный МРОТ / ПМ региона</dt><dd>{context.relative}</dd></div>
         <div><dt>Наборов на МРОТ после НДФЛ</dt><dd>{context.baskets ?? 'В таблице не приведено'}</dd></div>
-      </dl><p class="real-source">Методичка v5, {context.source}</p>
+      </dl><p class="real-source">Методические указания, {context.source}</p>
     </details>
   </Document></Folder>;
 }
@@ -69,7 +69,7 @@ function RegionFeedback({ item, step, detailed, onKey }: {
       {step === 2 && <p>{complies ? 'Минимум соблюдён.' : 'Минимум не соблюдён.'}
         {' '}M × q = <Money cents={minimum}/>, W = <Money cents={w}/>, доплата — <Money cents={due}/>.</p>}
       {item.id === 9 && step === 1 && <p>54 186,00 ₽ получается и при k = 1,7, и при s = 0,5. Проверьте применимость каждого значения отдельно (п. 5.2).</p>}
-      <p class="real-source">Методичка v5, п. 5.1, табл. 12</p>
+      <p class="real-source">Методические указания, п. 5.1, табл. 12</p>
     </details>}
   </Hint></div>;
 }
@@ -163,7 +163,7 @@ export function LevelTwo({ progress, update, onBack }: Props) {
   }
   return <section class="game-screen real-screen map-screen">
     <div class="game-breadcrumb"><button type="button" onClick={onBack}>Архив дел</button><span>/</span><span>Модуль 2</span>
-      <span class="data-badge">Методичка v5</span>
+      <span class="data-badge">Методические указания</span>
       {selected !== null && <button class="return-map" type="button" onClick={returnToMap}>К карте регионов</button>}</div>
     <div class="section-heading game-heading"><div><h1>Карта минимумов</h1></div></div>
     {selected === null ? <Folder><Document class="map-paper">
