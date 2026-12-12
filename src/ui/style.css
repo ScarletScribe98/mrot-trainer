@@ -124,6 +124,8 @@ progress::-moz-progress-bar { background: var(--accent); }
 .level-file-icon i:nth-child(3) { transform: none; inset: 6px -6px -6px 6px; }
 .level-card h2 { font-size: 31px; }
 .level-card>p { font-size: 16px; color: var(--muted); line-height: 1.65; margin-top: 11px; max-width: 350px; }
+/* Строка «какой навык закрепляет и раздел методички» на карточке модуля. */
+.level-card>p.level-skill { font-size: 14px; line-height: 1.55; margin-top: 8px; }
 .locked-note { font-size: 14px; color: var(--muted); margin-top: auto; padding-top: 25px; }
 .level-card--open { background: var(--raised); border-color: var(--accent-line); box-shadow: var(--shadow-folder); }
 .level-card--open:before { content: ''; position: absolute; top: -11px; left: -1px; width: 44%; height: 12px; background: var(--folder-top); border: 1px solid var(--accent-line); border-bottom: 0; border-radius: 4px 8px 0 0; }

@@ -69,7 +69,7 @@ test('Чистое прохождение: 550 опыта, звук, музык�
  await page.locator('.sidebar').getByRole('button', { name:'Звуки: включены' }).click();
  await page.locator('.sidebar').getByRole('button', { name:'Музыка: выключена' }).click();
  await page.reload(); expect((await stored(page)).sound).toBe(false); expect((await stored(page)).music).toBe(true);
- await page.getByRole('button', { name:'Об игре', exact:true }).first().click();
+ await page.getByRole('button', { name:'О тренажёре', exact:true }).first().click();
  await page.getByRole('button', { name:'Начать заново', exact:true }).click();
  await page.getByRole('dialog').getByRole('button', { name:'Начать заново', exact:true }).click();
  expect((await stored(page)).xp).toBe(0); expect((await stored(page)).music).toBe(false);

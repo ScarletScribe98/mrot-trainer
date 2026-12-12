@@ -7,13 +7,14 @@ export function Title({ onStart }: { onStart: () => void }) {
   return <section class="title-layout">
     <div class="title-copy">
       <div class="eyebrow brass"><span class="tiny-line"/>Учебный архив · Дело № 003</div>
+      <p class="title-trainer-label">Онлайн-тренажёр для закрепления знаний</p>
       <h1>Инспектор<br/><em>труда.</em></h1>
       <p class="title-lead">Дело о минимальной зарплате</p>
       <p class="title-description">У каждой цифры есть основание.<br/>Изучите документы, проверьте расчёты<br class="desktop-break"/> и защитите право на оплату труда.</p>
       <p class="title-base-rule">Берите за базу региональный минимум, если он выше МРОТ и распространяется на работодателя.</p>
       <Button onClick={onStart}>Начать дело<Icon name="arrow"/></Button>
-      <div class="title-meta"><span>5 уровней</span><span>Прогресс сохраняется</span></div>
-      <div class="title-footnote"><span>03 / 05</span><p>На вашем столе — пять судеб.<br/>Начните с одного точного решения.</p></div>
+      <div class="title-meta"><span>5 модулей</span><span>Прогресс сохраняется</span></div>
+      <div class="title-footnote"><span>03 / 05</span><p>Пять модулей: от истории МРОТ<br/>до итогового акта проверки.</p></div>
     </div>
     <div class="hero-art" role="img" aria-label="Раскрытое дело на сукне стола под светом зелёной лампы">
       <div class="film-case">
@@ -24,10 +25,17 @@ export function Title({ onStart }: { onStart: () => void }) {
     </div>
   </section>;
 }
-const levelNames = ['Машина времени', 'Карта минимумов', 'Карточки работников', 'Аудит ведомости', 'Дело № 001'];
+const levelNames = ['История МРОТ и прожиточного минимума', 'Карта минимумов', 'Карточки работников', 'Аудит ведомости', 'Дело № 001'];
 const levelDescriptions = [
   'Как менялась минимальная оплата труда', 'Как выбрать применимый минимум', 'Проверьте оплату пяти работников',
   'Найдите ошибку в чужом расчёте', 'Составьте итоговый акт проверки',
+];
+const moduleSkills = [
+  'Модуль 1. Закрепляет: чтение исторических вех МРОТ и ПМ. Методичка v5: часть 2, п. 2.1–2.4',
+  'Модуль 2. Закрепляет: выбор применимого минимума и расчёт доплаты по регионам. Методичка v5: часть 1, п. 1.2; часть 4, п. 4.1–4.2; часть 5, п. 5.1',
+  'Модуль 3. Закрепляет: проверка оплаты работника и расчёт недоплаты. Методичка v5: часть 1, п. 1.2–1.3; часть 4, п. 4.1; часть 5, п. 5.1, 5.4',
+  'Модуль 4. Закрепляет: поиск и исправление ошибок в чужом расчёте. Методичка v5: часть 5, п. 5.2 и раздел по типу ошибки',
+  'Итоговое задание. Закрепляет: самостоятельная проверка ведомости и оформление акта. Раздел уточнить',
 ];
 export function Levels({ progress, onHistory, onMap, onStart, onStartAudit, onStartFinal }: {
   progress: Progress; onHistory: () => void; onMap: () => void; onStart: () => void; onStartAudit: () => void; onStartFinal: () => void;
@@ -47,18 +55,19 @@ export function Levels({ progress, onHistory, onMap, onStart, onStartAudit, onSt
       const open = AVAILABLE_LEVELS.includes(level) && (level !== FINAL_LEVEL || finalOpen);
       return <article class={'level-card' + (open ? ' level-card--open' : '')} key={name}>
         <div class="level-card-top"><span class="level-number">{String(i + 1).padStart(2, '0')}</span>
-          <span class="eyebrow">{i === 4 ? 'Финальная проверка' : 'Уровень ' + (i + 1)}</span>{!open && <Icon name="lock" size={19}/>}</div>
+          <span class="eyebrow">{i === 4 ? 'Финальная проверка' : 'Модуль ' + (i + 1)}</span>{!open && <Icon name="lock" size={19}/>}</div>
         <div class="level-file-icon" aria-hidden="true"><LevelArt index={i}/></div>
         <h2>{name}</h2><p>{levelDescriptions[i]}</p>
+        <p class="level-skill">{moduleSkills[i]}</p>
         {i === 0 && <>
-          <div class="level-open-meta"><span>6 ходов · 2–3 минуты</span>{progress.completed.includes(1) && <span>Историк МРОТ</span>}</div>
+          <div class="level-open-meta"><span>6 заданий · 2–3 минуты</span>{progress.completed.includes(1) && <span>Модуль пройден</span>}</div>
           <Button onClick={onHistory}>Открыть шкалу<Icon name="arrow"/></Button>
         </>}
         {i === 1 && <>
           <div class="level-open-meta">
             <span>{regionalDone ? 'Пройдено' : `${countRegionalCases(progress)} / ${REGION_COUNT} дел к зачёту`}</span>
           </div>
-          {regionalDone ? <span class="level-achievement">Региональный эксперт</span>
+          {regionalDone ? <span class="level-achievement">Модуль пройден</span>
             : <p class="level-next">После зачёта откроются все 10 дел для практики.</p>}
           <Button onClick={onMap}>Открыть карту<Icon name="arrow"/></Button>
         </>}
@@ -71,13 +80,13 @@ export function Levels({ progress, onHistory, onMap, onStart, onStartAudit, onSt
           <Button onClick={onStartAudit}>{audit.completed ? 'Результат аудита' : auditStarted ? 'Продолжить аудит' : 'Открыть ведомость'}<Icon name="arrow"/></Button>
         </>}
         {level === FINAL_LEVEL && open && <>
-          <div class="level-open-meta"><span>4 работника · ≈ 4 минуты</span><span>{final.act ? 'ПРОЙДЕНО' : 'ФИНАЛ'}</span></div>
+          <div class="level-open-meta"><span>4 работника · ≈ 4 минуты</span><span>{final.act ? 'ПРОЙДЕНО' : 'Итоговое задание'}</span></div>
           <Button onClick={onStartFinal}>{final.act ? 'Открыть акт проверки' : final.attempts || final.draft.base ? 'Продолжить дело № 001' : 'Открыть дело № 001'}<Icon name="arrow"/></Button>
         </>}
-        {!open && <span class="locked-note">{level === FINAL_LEVEL ? 'Пройдите уровни 3 и 4' : 'Будет доступно позже'}</span>}
+        {!open && <span class="locked-note">{level === FINAL_LEVEL ? 'Сначала выполните модули 3 и 4' : 'Будет доступно позже'}</span>}
       </article>;
     })}</div>
-    <div class="archive-note"><Icon name="info" size={20}/><p>Уровни 1–2 используют данные методички v5. Уровни 3–4 и финал используют вымышленные дела.</p></div>
+    <div class="archive-note"><Icon name="info" size={20}/><p>Модули 1–2 используют данные методички v5. Модули 3–4 и итоговое задание используют вымышленные дела.</p></div>
   </section>;
 }
-export function About({ onReset }: { onReset: () => void }) { return <section class="about-screen"><div class="eyebrow brass">Паспорт проекта</div><h1>Об игре и источники</h1><p class="intro">Учимся внимательно читать документы и проверять расчёты минимальной оплаты труда.</p><Document class="about-document"><span class="eyebrow">Важно перед началом</span><h2>Это учебный архив.</h2><p>Уровни 1–2 используют реальные данные методички v5. Исторические значения МРОТ и ПМ взяты из части 2. {historyRatioCaption}. Региональные условия и минимумы относятся к вариантам сквозной задачи на октябрь 2026 года. Уровни 3–4 и финал используют вымышленных работников, организации, регионы и суммы.</p><h3>Основание расчёта</h3><p>На полную ставку M = B × (k + s). Минимум на долю ставки равен M × q. В W входят оклад с учётом ставки и ежемесячные премии. Доплата равна max(0; B × q − W) × (k + s). Денежные суммы показываются до копейки. Промежуточные значения сохраняют точными, половина копейки округляется вверх.</p><p class="todo-note">Региональный минимум выбирают как базу, если он выше МРОТ и распространяется на работодателя.</p><h3>Опыт и прогресс</h3><p>Первая попытка — +100. Исправление после первой ошибки с короткой обратной связью — +70. Открытая подсказка или разбор после повторной ошибки — +50. Три карточки или ведомости подряд без ошибок и подсказок — ещё +50. Прогресс и настройки сохраняются только в этом браузере.</p><p>Пороги званий: 0, 300, 800 и 1 500 очков. Правила опыта и пороги званий согласованы с Артёмом. Финальное дело открывается после уровней 3 и 4. Завершение всех пяти уровней даёт ещё 150 очков.</p><h3>Материалы и авторство</h3><p>Основа — ТЗ «Инспектор труда», версия 1. <a href={import.meta.env.BASE_URL + 'method-v5.html'}>Выдержки из методички v5</a> доступны без интернета.</p><p>Шрифты Source Serif 4, Golos Text и IBM Plex Mono — SIL Open Font License 1.1. Они хранятся локально. Рисунки, иконки и бумажные фактуры созданы для проекта в CSS/SVG. Звуковые эффекты и тихий фоновый аккорд синтезируются через Web Audio. Чужие изображения в игре не используются.</p><h3>Лица учебного архива</h3><p>Шесть оригинальных вымышленных профилей. Портреты сгенерированы ИИ в манере дуотонной гравюры и не изображают реальных людей.</p><div class="portrait-catalog">{Array.from({ length: 6 }, (_, index) => <Portrait key={index} index={index}/>)}</div><h3>Без интернета</h3><p>После полной первой загрузки приложение сохраняется на устройстве. Дождитесь отметки «Архив доступен без интернета» внизу страницы. Музыка по умолчанию выключена.</p></Document><div class="reset-area"><div><h2>Начать с чистого листа</h2><p>Удалить сохранённый опыт и результаты на этом устройстве.</p></div><Button variant="secondary" onClick={onReset}>Начать заново</Button></div></section>; }
+export function About({ onReset }: { onReset: () => void }) { return <section class="about-screen"><div class="eyebrow brass">Паспорт проекта</div><h1>О тренажёре и источники</h1><p class="intro">Учимся внимательно читать документы и проверять расчёты минимальной оплаты труда.</p><Document class="about-document"><span class="eyebrow">Важно перед началом</span><h2>Это учебный архив.</h2><p>Модули 1–2 используют реальные данные методички v5. Исторические значения МРОТ и ПМ взяты из части 2. {historyRatioCaption}. Региональные условия и минимумы относятся к вариантам сквозной задачи на октябрь 2026 года. Модули 3–4 и итоговое задание используют вымышленных работников, организации, регионы и суммы.</p><h3>Основание расчёта</h3><p>На полную ставку M = B × (k + s). Минимум на долю ставки равен M × q. В W входят оклад с учётом ставки и ежемесячные премии. Доплата равна max(0; B × q − W) × (k + s). Денежные суммы показываются до копейки. Промежуточные значения сохраняют точными, половина копейки округляется вверх.</p><p class="todo-note">Региональный минимум выбирают как базу, если он выше МРОТ и распространяется на работодателя.</p><h3>Баллы</h3><p>Первая попытка: +100. Исправление после первой ошибки с короткой обратной связью: +70. Открытая подсказка или разбор после повторной ошибки: +50. Три карточки или ведомости подряд без ошибок и подсказок: ещё +50. Прогресс и настройки сохраняются только в этом браузере.</p><p>Финальное дело открывается после модулей 3 и 4. Завершение всех пяти модулей даёт ещё 150 баллов.</p><h3>Материалы и авторство</h3><p>Основа — ТЗ «Инспектор труда», версия 1. <a href={import.meta.env.BASE_URL + 'method-v5.html'}>Выдержки из методички v5</a> доступны без интернета.</p><p>Шрифты Source Serif 4, Golos Text и IBM Plex Mono — SIL Open Font License 1.1. Они хранятся локально. Рисунки, иконки и бумажные фактуры созданы для проекта в CSS/SVG. Звуковые эффекты и тихий фоновый аккорд синтезируются через Web Audio. Чужие изображения в тренажёре не используются.</p><h3>Лица учебного архива</h3><p>Шесть оригинальных вымышленных профилей. Портреты сгенерированы ИИ в манере дуотонной гравюры и не изображают реальных людей.</p><div class="portrait-catalog">{Array.from({ length: 6 }, (_, index) => <Portrait key={index} index={index}/>)}</div><h3>Без интернета</h3><p>После полной первой загрузки приложение сохраняется на устройстве. Дождитесь отметки «Архив доступен без интернета» внизу страницы. Музыка по умолчанию выключена.</p></Document><div class="reset-area"><div><h2>Начать с чистого листа</h2><p>Удалить сохранённый опыт и результаты на этом устройстве.</p></div><Button variant="secondary" onClick={onReset}>Начать заново</Button></div></section>; }

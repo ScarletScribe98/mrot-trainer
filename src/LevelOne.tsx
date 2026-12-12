@@ -109,7 +109,7 @@ function HistoryRound({ progress, update }: Omit<Props, 'onBack'>) {
     </Hint></div>}
     {state.accepted && <div class="real-actions"><span role="status">Верно · {rewardLabel(attemptReward({ hint: false, attempts: state.attempts }))}</span>
       <Button type="button" onClick={() => { effect('paper', progress.sound); update(nextHistory(progress)); }}>
-        {pair ? 'Следующий ход' : 'Завершить уровень'} <Icon name="arrow"/>
+        {pair ? 'Следующее задание' : 'Завершить модуль'} <Icon name="arrow"/>
       </Button></div>}
   </section>;
 }
@@ -118,8 +118,8 @@ export function LevelOne({ progress, update, onBack }: Props) {
   const complete = progress.study.history.turn > historyPairs.length;
   return <section class="game-screen real-screen history-screen">
     <div class="game-breadcrumb"><button type="button" onClick={onBack}>Архив дел</button><span>/</span>
-      <span>Уровень 1</span><span class="data-badge">Методичка v5</span></div>
-    <div class="section-heading game-heading"><div><h1>Машина времени</h1></div></div>
+      <span>Модуль 1</span><span class="data-badge">Методичка v5</span></div>
+    <div class="section-heading game-heading"><div><h1>История МРОТ и прожиточного минимума</h1></div></div>
     <Folder><Document class="history-paper">
       <h2>Вехи МРОТ и прожиточного минимума</h2>
       <p class="real-source">Методичка v5, часть 2, п. 2.1–2.4</p>
@@ -127,7 +127,7 @@ export function LevelOne({ progress, update, onBack }: Props) {
       <SourceTable/>
     </Document></Folder>
     {complete ? <div class="inspection-panel real-task">
-      <Stamp>Историк МРОТ</Stamp><h2>Уровень пройден</h2><Button type="button" onClick={onBack}>Вернуться в архив</Button>
+      <Stamp>Модуль пройден</Stamp><h2>Модуль пройден</h2><Button type="button" onClick={onBack}>Вернуться в архив</Button>
     </div> : <div class="inspection-panel"><HistoryRound key={progress.study.history.turn} progress={progress} update={update}/></div>}
   </section>;
 }

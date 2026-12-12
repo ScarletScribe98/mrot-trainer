@@ -95,7 +95,7 @@ export function attemptReward({ hint, attempts }: Pick<CardState, 'hint' | 'atte
 }
 export function rewardLabel(reward: number): string {
  const reason = reward === 50 ? 'с подсказкой' : reward === 70 ? 'со второй попытки' : 'с первой попытки';
- return `+${reward} XP (${reason})`;
+ return `+${reward} баллов (${reason})`;
 }
 const nextStep = { row: 'explanation', explanation: 'correction', correction: 'correction' } as const;
 

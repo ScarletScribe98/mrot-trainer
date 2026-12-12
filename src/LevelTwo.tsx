@@ -162,7 +162,7 @@ export function LevelTwo({ progress, update, onBack }: Props) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   return <section class="game-screen real-screen map-screen">
-    <div class="game-breadcrumb"><button type="button" onClick={onBack}>Архив дел</button><span>/</span><span>Уровень 2</span>
+    <div class="game-breadcrumb"><button type="button" onClick={onBack}>Архив дел</button><span>/</span><span>Модуль 2</span>
       <span class="data-badge">Методичка v5</span>
       {selected !== null && <button class="return-map" type="button" onClick={returnToMap}>К карте регионов</button>}</div>
     <div class="section-heading game-heading"><div><h1>Карта минимумов</h1></div></div>
@@ -170,7 +170,7 @@ export function LevelTwo({ progress, update, onBack }: Props) {
       <div class="real-task-head"><h2>Регионы сквозной задачи</h2><span>{completed} / {REGION_COUNT}</span></div>
       <p>{done ? 'Все десять дел доступны для практики.' : 'Выберите дело из активной пятёрки. Остальные откроются для практики после зачёта.'}</p>
       <p class="real-source">Октябрь 2026 · МРОТ <Money cents={federal.cents}/> · табл. 8, п. 4.2</p>
-      {done && <Stamp>Региональный эксперт</Stamp>}
+      {done && <Stamp>Модуль пройден</Stamp>}
       <ul class="region-map" aria-label="Схема регионов">
         {regionCases.map(item => {
           const required = assigned.includes(item.id);

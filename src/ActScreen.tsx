@@ -50,7 +50,7 @@ export function ActScreen({ act, onBack }: { act: ActData; onBack: () => void })
         <div><span>Общая недоплата</span><b class="act-amount">{act.total}</b></div>
       </div>
       <div class="act-closing">
-        <dl class="act-summary" aria-label="Сводка игры">{act.summary.map(([label, value]) =>
+        <dl class="act-summary" aria-label="Итоги работы в тренажёре">{act.summary.map(([label, value]) =>
           <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         <Stamp>{actStamp}</Stamp>
       </div>

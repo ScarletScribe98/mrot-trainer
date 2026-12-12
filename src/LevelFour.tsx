@@ -93,7 +93,7 @@ export function LevelFour({ progress, update, onBack, onReplay }: {
       <p>Вы нашли первую ошибку в каждом расчёте, объяснили её и внесли исправление.</p>
       <p class="result-notice">{progress.completed.includes(3) ? 'Финальное дело доступно в архиве.' : 'Пройдите карточки работников, чтобы открыть финальное дело.'}</p>
       <div class="result-stats"><div><strong>5 / 5</strong><span>листов проверено</span></div>
-        <div><strong>+{audit.earned}</strong><span>очков за прохождение</span></div></div>
+        <div><strong>+{audit.earned}</strong><span>баллов за модуль</span></div></div>
     </Document>
     <div class="result-actions"><Button onClick={onReplay}>{progress.variant === undefined ? 'Новые ведомости' : 'Повторить ведомости'}<Icon name="arrow"/></Button>
       <Button variant="secondary" onClick={onBack}>Вернуться в архив</Button></div>
@@ -187,7 +187,7 @@ function AuditCase({ progress, update, onBack }: { progress: Progress; update: (
   }
 
   return <section class="game-screen audit-screen">
-    <div class="game-breadcrumb"><button onClick={onBack}>Архив дел</button><span>/</span><span>Уровень 4</span>
+    <div class="game-breadcrumb"><button onClick={onBack}>Архив дел</button><span>/</span><span>Модуль 4</span>
       <span class="data-badge">Учебные данные</span></div>
     <div class="section-heading game-heading">
       <div><div class="eyebrow brass">Дело № 004 · Проверка расчёта</div><h1>Аудит ведомости</h1></div>
@@ -210,7 +210,7 @@ function AuditCase({ progress, update, onBack }: { progress: Progress; update: (
         {step !== 'row' && <p class="audit-selection">Строка {sheet.row} · {rowLabels[sheet.row - 1]}</p>}
         {answered ? <div class="accepted">
           <Stamp>Ошибка найдена</Stamp>
-          <p><strong>{rewardLabel(card.reward === 150 ? 100 : card.reward)}</strong>{card.reward === 150 && <span>Ещё +50 XP за серию из трёх.</span>}</p>
+          <p><strong>{rewardLabel(card.reward === 150 ? 100 : card.reward)}</strong>{card.reward === 150 && <span>Ещё +50 баллов за три верных ответа подряд без подсказок.</span>}</p>
           <Button type="button" onClick={next}>{audit.index === 4 ? 'Подвести итоги' : 'Следующий лист'}<Icon name="arrow"/></Button>
         </div> : <>
           {step !== 'row' && <form onSubmit={submitForm}>
@@ -240,7 +240,7 @@ function AuditCase({ progress, update, onBack }: { progress: Progress; update: (
           <div class="feedback" role="status">
             {(card.attempts > 0 || card.hint) && <AuditFeedback sheet={sheet} step={step} detailed={card.attempts >= 2}/>}
           </div>
-          <div class="reward-note"><span>С первой попытки +100</span><span>Серия из трёх +50</span></div>
+          <div class="reward-note"><span>С первой попытки +100</span><span>Три подряд без ошибок +50</span></div>
         </>}
       </div>
     </div>

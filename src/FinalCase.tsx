@@ -109,7 +109,7 @@ export function FinalCase({ progress, update, onBack, onSigned }: {
   const invalidTotal = issues.includes('total');
   const invalidConclusion = issues.includes('conclusion');
   return <section class="game-screen final-screen">
-    <div class="game-breadcrumb"><button onClick={onBack}>Архив дел</button><span>/</span><span>Финал</span>
+    <div class="game-breadcrumb"><button onClick={onBack}>Архив дел</button><span>/</span><span>Итоговое задание</span>
       <span class="data-badge">Учебные данные</span></div>
     <div class="game-heading final-heading">
       <div><div class="eyebrow brass">Финальная проверка</div><h1>Дело № 001</h1></div>

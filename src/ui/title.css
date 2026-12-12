@@ -4,6 +4,8 @@
 .main--title .title-copy h1 { font-size: clamp(74px,5.8vw,112px); line-height: .94; letter-spacing: -4px; text-shadow: 0 3px 25px #0005; }
 .main--title .title-copy h1 em { color: #d7dfca; }
 .main--title .title-copy>.eyebrow { margin-bottom: 34px; }
+/* Подпись на первом экране: подача как онлайн-тренажёр. */
+.title-trainer-label { font: 17px/1.5 var(--font-sans); color: var(--accent); margin: -22px 0 26px; }
 .main--title .title-lead { font: 27px/1.4 var(--font-serif); margin-top: 29px; }
 .main--title .title-description { font-size: 17px; line-height: 1.85; margin: 23px 0 29px; }
 .main--title .title-copy .button { background: #c7d0b6; color: #122418; min-width: 240px; }
@@ -42,6 +44,7 @@
 @media (max-width:760px) {
   .main--title .title-copy h1 { font-size: 62px; letter-spacing: -2px; }
   .main--title .title-copy>.eyebrow { margin-bottom: 26px; font-size: 11px; }
+  .title-trainer-label { font-size: 15px; margin: -16px 0 20px; }
   .main--title .title-lead { font-size: 23px; margin-top: 25px; }
   .main--title .title-description { font-size: 14px; line-height: 1.85; margin: 20px 0 25px; }
   .main--title .hero-art { height: 335px; width: 100%; max-width: 430px; margin-top: 20px; }

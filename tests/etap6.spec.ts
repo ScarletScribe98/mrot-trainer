@@ -103,7 +103,7 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 360, height: 740 
         await capture(page, index === 0 ? '01-history-1992-1997' : '02-history-2018-2021',
           viewport.width === 360 ? comparison : page.locator('.real-task'));
       }
-      await page.getByRole('button', { name: 'Следующий ход', exact: true }).click();
+      await page.getByRole('button', { name: 'Следующее задание', exact: true }).click();
     }
     await page.getByText('Показать вехи таблицы 7', { exact: true }).click();
     const table = page.locator('.history-table');
@@ -125,7 +125,7 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 360, height: 740 
     const panel = page.locator(viewport.width === 360 ? '.mobile-tools' : '.sidebar .xp-panel');
     await expect(panel.getByText('Вариант № 42', { exact: true })).toBeVisible();
     if (viewport.width !== 360) {
-      await expect(panel.locator('.xp-value > span').first()).toHaveText(/^1\s660 XP$/);
+      await expect(panel.locator('.xp-value > span').first()).toHaveText(/^1\s660 баллов$/);
       await expect(panel.locator('.xp-value > span').first()).toHaveCSS('white-space', 'nowrap');
     }
     await expect(page.locator('.final-organization').getByText('Вариант № 42', { exact: true })).toBeVisible();

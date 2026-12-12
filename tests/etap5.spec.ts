@@ -114,7 +114,7 @@ test('Уровень 2: свой свёрнутый ключ на каждом �
     await [answerBase, answerMinimum, answerTopup][step](page, tambov.id);
     await expect(key(page)).toHaveCount(0);
   }
-  await expect(page.getByText('+50 XP (с подсказкой)', { exact: false })).toBeVisible();
+  await expect(page.getByText('+50 баллов (с подсказкой)', { exact: false })).toBeVisible();
   expect((await saved(page)).xp).toBe(50);
 });
 
@@ -162,12 +162,12 @@ test('Архив обновляет зачёт уровня 2. Вторую по
     await answerMinimum(page, id);
     await answerTopup(page, id);
     await expect(page.locator('.region-questions')).toContainText(index === 0
-      ? '+70 XP (со второй попытки)' : '+100 XP (с первой попытки)');
+      ? '+70 баллов (со второй попытки)' : '+100 баллов (с первой попытки)');
     await page.getByRole('button', { name: 'К карте', exact: true }).click();
   }
   await page.locator('.game-breadcrumb').getByRole('button', { name: 'Архив дел' }).click();
   await expect(card.getByText('Пройдено', { exact: true })).toBeVisible();
-  await expect(card.locator('.level-achievement')).toHaveText('Региональный эксперт');
+  await expect(card.locator('.level-achievement')).toHaveText('Модуль пройден');
   expect((await saved(page)).xp).toBe(170);
 });
 
@@ -196,7 +196,7 @@ test('Служебные метки вне DOM, учебное соглашен�
   await page.goto('/#game');
   await expect(page.locator('.agreement-condition')).toContainText('работодатель к нему присоединён');
   const xp = page.locator('.xp-value > span').first();
-  await expect(xp).toHaveText(/^1\s660 XP$/);
+  await expect(xp).toHaveText(/^1\s660 баллов$/);
   await expect(xp).toHaveCSS('white-space', 'nowrap');
   await page.goto('/?debug=0#game');
   await expect(page.locator('.debug-seed')).toHaveCount(0);

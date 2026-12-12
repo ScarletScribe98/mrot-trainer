@@ -64,7 +64,7 @@ for (const viewport of sizes) {
     await page.goto('/#levels');
     await expect(page.getByText('Архив доступен без интернета')).toBeVisible();
     await page.getByRole('button', { name: 'Открыть шкалу' }).click();
-    await expect(page.getByRole('heading', { name: 'Машина времени' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'История МРОТ и прожиточного минимума' })).toBeVisible();
     await expect(page.locator('.main')).not.toContainText(/Демо/i);
     await page.getByText('Показать вехи таблицы 7', { exact: true }).click();
     await expect(page.locator('.history-table tbody tr')).toHaveCount(14);
@@ -89,7 +89,7 @@ for (const viewport of sizes) {
         await page.reload();
         await expect(page.locator('.history-comparison .history-ratio')).toHaveCount(2);
       }
-      await page.getByRole('button', { name: 'Следующий ход' }).click();
+      await page.getByRole('button', { name: 'Следующее задание' }).click();
     }
     await expect(page.getByRole('heading', { name: 'Расставьте события' })).toBeVisible();
     const order = [...sortStart];
@@ -101,8 +101,8 @@ for (const viewport of sizes) {
       }
     }
     await page.getByRole('button', { name: 'Проверить порядок' }).click();
-    await page.getByRole('button', { name: 'Завершить уровень' }).click();
-    await expect(page.locator('.stamp')).toContainText('Историк МРОТ');
+    await page.getByRole('button', { name: 'Завершить модуль' }).click();
+    await expect(page.locator('.stamp')).toContainText('Модуль пройден');
     expect((await saved(page)).xp).toBe(570);
 
     await page.getByRole('button', { name: 'Вернуться в архив' }).click();
@@ -138,12 +138,12 @@ for (const viewport of sizes) {
       if (id === 8) await expect(page.locator('.region-questions')).toContainText('273,13');
       await page.getByRole('button', { name: 'К карте', exact: true }).click();
     }
-    await expect(page.locator('.map-paper .stamp')).toContainText('Региональный эксперт');
+    await expect(page.locator('.map-paper .stamp')).toContainText('Модуль пройден');
     await expect(page.locator('.region-map button:enabled')).toHaveCount(10);
     expect((await saved(page)).completed).toEqual([1, 2]);
     expect((await saved(page)).xp).toBe(1020);
     await page.reload();
-    await expect(page.locator('.map-paper .stamp')).toContainText('Региональный эксперт');
+    await expect(page.locator('.map-paper .stamp')).toContainText('Модуль пройден');
     await page.getByRole('button', { name: 'Дагестан Практика', exact: true }).click();
     await finishRegion(page, regionCases[2]);
     await expect(page.getByRole('heading', { name: 'Практика завершена' })).toBeVisible();

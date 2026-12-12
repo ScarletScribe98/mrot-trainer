@@ -1,6 +1,6 @@
 import { formatAmount } from './calc';
 import type { FinalSheet } from './calc/final';
-import { rank, rewardLabel, type InspectionAct } from './game';
+import { rewardLabel, type InspectionAct } from './game';
 
 export const actDisclaimer = 'Учебный документ. Тренажёр по курсу «Минимальная оплата труда».';
 const legacyColumns = ['Работник', 'Начислено', 'Применимый минимум', 'Недоплата'];
@@ -19,16 +19,16 @@ export function makeActData(sheet: ActSheet, act: InspectionAct, name: string, v
     date: act.date.split('-').reverse().join('.'),
     details: [
       ['Организация', sheet.organization], ['Учебный регион', sheet.region],
-      ['Проверяющий', name.trim() || 'Имя не указано'], ['Звание', rank(act.xp)],
+      ['Проверяющий', name.trim() || 'Имя не указано'],
     ],
     rows: sheet.rows.map(row => [row.name, rubles(row.salary), rubles(row.minimum), rubles(row.due)]),
     total: rubles(sheet.total),
     conclusion: sheet.total > 0 ? 'Нарушения выявлены' : 'Нарушения не выявлены',
     summary: [
-      ['Общий опыт', act.xp.toLocaleString('ru-RU') + ' XP'],
+      ['Набрано баллов', act.xp.toLocaleString('ru-RU')],
       ['Дел с первой попытки', String(act.cleanCases)],
-      ['За финал', rewardLabel(act.reward)],
-      ...(act.bonus ? [['За все доступные уровни', '+' + act.bonus + ' XP']] : []),
+      ['За итоговое задание', rewardLabel(act.reward)],
+      ...(act.bonus ? [['За все модули', '+' + act.bonus + ' баллов']] : []),
     ],
   };
 }

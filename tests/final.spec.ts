@@ -126,8 +126,8 @@ for (const viewport of viewports) {
     await expect(page.locator('.act-table thead')).toContainText('Минимум с учётом ставки');
     await expect(page.locator('.act-paper time')).toHaveText(await page.evaluate(() => new Date().toLocaleDateString('ru-RU')));
     await expect(page.locator('.act-total')).toContainText(formatAmount(answer.total));
-    await expect(page.locator('.act-summary')).toContainText('+150 XP');
-    await expect(page.locator('.act-summary')).toContainText('+100 XP');
+    await expect(page.locator('.act-summary')).toContainText('+150 баллов');
+    await expect(page.locator('.act-summary')).toContainText('+100 баллов');
     expect((await saved(page)).xp).toBe(1350);
     expect((await saved(page)).final.act?.cleanCases).toBe(11);
     await capture(page, '05-act', '.act-screen', true);
@@ -201,7 +201,7 @@ for (const viewport of viewports) {
     await capture(page, '03-review', viewport.width === 360 ? '.final-worker:has([aria-invalid=true])' : '.final-paper');
     await amount.fill(formatAmount(answer.rows[owes]) + ' ₽');
     await page.getByRole('button', { name: 'Подписать акт' }).click();
-    await expect(page.locator('.act-summary')).toContainText('+50 XP');
+    await expect(page.locator('.act-summary')).toContainText('+50 баллов');
     expect((await saved(page)).xp).toBe(1300);
   });
 }
@@ -228,11 +228,11 @@ test('Финал закрыт после одного уровня, служеб
   await prepare(page, [3]);
   await page.goto('/#final');
   await expect(page.getByRole('heading', { name: 'Архив дел' })).toBeVisible();
-  await expect(page.getByText('Пройдите уровни 3 и 4')).toBeVisible();
+  await expect(page.getByText('Сначала выполните модули 3 и 4')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Открыть дело № 001' })).toHaveCount(0);
   await page.goto('/#act');
   await expect(page.getByRole('heading', { name: 'Архив дел' })).toBeVisible();
   await page.goto('/#about');
-  await expect(page.getByRole('heading', { name: 'Об игре и источники' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'О тренажёре и источники' })).toBeVisible();
   await expect(page.locator('body')).not.toContainText('TODO');
 });
