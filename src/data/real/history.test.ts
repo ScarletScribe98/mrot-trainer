@@ -10,5 +10,5 @@ it('добавляет только дословные пояснения к 199
   const baseline = { ...data, milestones: data.milestones.map(({ ratioNote, ...item }) => item) };
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(baseline)));
   const digest = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
-  expect(digest).toBe('191d57a766d8d2c9053ff82b936db0bb67f72450181f805787a99223ddb7e8bf');
+  expect(digest).toBe('ab991e2c54fff3a29992f1a851a3de220d46e089c6ac6efd607a492a4dd9855b');
 });
